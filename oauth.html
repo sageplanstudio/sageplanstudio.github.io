@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sage &amp; Plan Studio · Pinterest connection</title>
+<style>
+body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#f4f1ea;color:#2f3a2f;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+main{max-width:560px;padding:40px 24px}
+h1{font-family:Georgia,serif;font-weight:normal}
+code{display:block;margin:18px 0;padding:14px;background:#fff;border:1px solid #cfd8cc;border-radius:8px;word-break:break-all;font-size:1rem}
+button{padding:10px 22px;background:#7d9478;color:#fff;border:0;border-radius:30px;font-size:1rem;cursor:pointer}
+.err{color:#9a3b32}
+</style></head>
+<body><main>
+<h1>Pinterest connection</h1>
+<div id="out">No code found on this page.</div>
+</main>
+<script>
+const p = new URLSearchParams(location.search);
+const out = document.getElementById('out');
+if (p.get('error')) {
+  out.innerHTML = '<p class="err">Pinterest returned an error: ' + (p.get('error_description') || p.get('error')).replace(/</g,'&lt;') + '</p>';
+} else if (p.get('code')) {
+  const code = p.get('code').replace(/</g,'&lt;');
+  out.innerHTML = '<p>Copy this code and paste it into the script. It works once and expires in a few minutes.</p><code id="c">' + code + '</code><button id="b">Copy code</button>';
+  document.getElementById('b').onclick = () => {
+    navigator.clipboard.writeText(p.get('code')).then(() => { document.getElementById('b').textContent = 'Copied'; });
+  };
+}
+</script>
+</body></html>

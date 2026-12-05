@@ -1,0 +1,56 @@
+name: Post Pinterest pins
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # every hour; the script decides what is due (14:00 and 20:00 Tirana time)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be posted"
+        type: boolean
+        default: true
+      at:
+        description: "Dry run only: pretend it is this Tirana time, e.g. 2027-01-04T21:00"
+        required: false
+        default: ""
+      test_post:
+        description: "Post one test quote pin now (untick dry run too)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-pins
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post the pins that are due
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          AT: ${{ inputs.at }}
+          TEST_POST: ${{ github.event_name == 'workflow_dispatch' && inputs.test_post }}
+        run: python3 scripts/post_pins.py
+
+      - name: Save the posting log
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain state)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state/posted.json
+            git commit -m "Log posted pins"
+            git pull --rebase
+            git push
+          fi
