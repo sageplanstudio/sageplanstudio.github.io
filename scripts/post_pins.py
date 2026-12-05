@@ -137,6 +137,13 @@ def main():
     now = datetime.fromisoformat(at).replace(tzinfo=TZ) if at else datetime.now(TZ)
     date = now.date().isoformat()
 
+    manual = ROOT / "pins" / "manual_until.txt"  # dates you scheduled by hand with the backup files
+    if manual.exists():
+        until = manual.read_text().split("#", 1)[0].strip()
+        if until and date <= until:
+            log(f"{date} is covered by the manual backup (pins/manual_until.txt says {until}). Nothing to do.")
+            return 0
+
     plan = json.loads(PLAN_FILE.read_text())
     state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
     entries = plan.get(date) or []

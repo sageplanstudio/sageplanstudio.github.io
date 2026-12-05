@@ -1,0 +1,2 @@
+# Dates you scheduled by hand with scripts/make_backup.py. The robot skips every day up to and
+# including the date written below. Leave it empty when the robot does all the posting.
