@@ -1,0 +1,51 @@
+# Pinterest skip list
+#
+# Pins whose topic is listed here are NOT posted. Write one topic name per line
+# (no # in front). The monthly report suggests which topics to add.
+# To post a topic again, delete its line or put # back in front.
+# You can also skip one single pin by its code from the report, e.g. 05-v3 or v112.
+#
+# Edit on github.com: open this file, click the pencil, change, then Commit changes.
+#
+# All topics (pins in the 2027 schedule):
+#   budgeting-basics         Budgeting for beginners (12 pins)
+#   evening-routine          Evening routine (13 pins)
+#   exam-tips                Exam and revision tips (11 pins)
+#   freelance-lean-months    Freelance: lean months and buffer (15 pins)
+#   freelance-money-habits   Freelance: money habits (15 pins)
+#   freelance-pay-yourself   Freelance: pay yourself a steady salary (15 pins)
+#   freelance-tax            Freelance: tax set-aside (15 pins)
+#   goal-setting             Goal setting (13 pins)
+#   habits                   Building habits (12 pins)
+#   invoice-checklist        Invoices: what to include (10 pins)
+#   invoice-template         Invoices: free invoice template (9 pins)
+#   january-budget           January budget (1 pins)
+#   january-plan             First week of January (1 pins)
+#   late-payments            Invoices: getting paid on time (10 pins)
+#   money-habits             Small money habits (12 pins)
+#   money-reset              Money reset (13 pins)
+#   morning-routine          Morning routine (13 pins)
+#   new-year-reset           New Year reset (1 pins)
+#   no-spend-challenge       No-spend challenge (12 pins)
+#   note-taking              Note taking (13 pins)
+#   planner-setup            Digital planner setup (3 pins)
+#   procrastination          Beating procrastination (11 pins)
+#   resolutions              New Year's resolutions (4 pins)
+#   save-money               How to save money (14 pins)
+#   semester-setup           New semester setup (10 pins)
+#   sinking-funds            Sinking funds (12 pins)
+#   study-focus              Focus while studying (13 pins)
+#   study-habits             Study habits (14 pins)
+#   study-motivation         Study motivation tips (13 pins)
+#   sunday-reset             Sunday reset routine (13 pins)
+#   time-blocking            Time blocking (11 pins)
+#   vision-board             Vision board (14 pins)
+#   weekly-planning          Weekly planning (13 pins)
+#   word-of-the-year         Word of the year (1 pins)
+#   quotes-freelance         Quotes: freelance money (29 pins)
+#   quotes-habits-goals      Quotes: habits and goals (98 pins)
+#   quotes-money             Quotes: money mindset (64 pins)
+#   quotes-productivity      Quotes: productivity (73 pins)
+#   quotes-study             Quotes: study motivation (98 pins)
+#
+# Skipped topics go below this line:

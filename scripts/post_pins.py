@@ -28,8 +28,11 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from topics import is_skipped, read_skip
+
 ROOT = Path(__file__).resolve().parent.parent
 PLAN_FILE = ROOT / "pins" / "plan_2027.json"
+SKIP_FILE = ROOT / "pins" / "skip.txt"
 STATE_FILE = ROOT / "state" / "posted.json"
 TZ = ZoneInfo("Europe/Tirane")
 SLOTS = [(14, 0), (20, 0)]  # slot 0 = quote, slot 1 = carousel
@@ -149,15 +152,30 @@ def main():
     if not due:
         return 0
 
+    skip = read_skip(SKIP_FILE)
+    to_post = []
+    for slot, key, e in due:
+        if is_skipped(e, skip):
+            log(f"Skipped {key} {e['c']} (in skip.txt): {e['t']}")
+            if not dry:
+                state[key] = {"pin": e["c"], "skipped": True,
+                              "posted_at": datetime.now(TZ).isoformat(timespec="seconds")}
+                STATE_FILE.parent.mkdir(exist_ok=True)
+                STATE_FILE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n")
+        else:
+            to_post.append((slot, key, e))
+    if not to_post:
+        return 0
+
     if dry:
-        for slot, key, e in due:
+        for slot, key, e in to_post:
             log(f"[dry run] {key} {e['c']}: {e['t']}")
             log(json.dumps(pin_body(e), ensure_ascii=False, indent=1)[:1500])
         return 0
 
     token = access_token()
     failed = 0
-    for slot, key, e in due:
+    for slot, key, e in to_post:
         status, text = http("POST", f"{API}/v5/pins",
                             json.dumps(pin_body(e)).encode(),
                             {"Authorization": f"Bearer {token}",

@@ -5,6 +5,10 @@ Posts the 2027 schedule in `pins/plan_2027.json`: a quote pin from 14:00 and a c
 every hour, so a late or missed run catches up the same day, and nothing is ever posted twice.
 Every post is recorded in `state/posted.json`.
 
+On the 1st of each month a second workflow sends you a **report**: which topics got views,
+saves and clicks, and which ones to stop posting. You stop a topic by adding it to
+`pins/skip.txt`. That's the whole monthly routine (see the end of this guide).
+
 Zapier covers posting until 3 January. Nothing here posts before 4 January.
 
 ## One-time setup (about 15 minutes, once Pinterest approves your app)
@@ -34,10 +38,13 @@ one. GitHub only lets it do that with a token you create:
 ### 3. Log in to Pinterest once
 On your computer, in this repository's folder:
 
-    python3 scripts/get_token.py
+    python scripts/get_token.py
+
+(On Mac or Linux the command is `python3`.)
 
 Enter the app ID and secret, approve access on Pinterest, then paste the code that
-`oauth.html` shows. The script saves `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` and
+`oauth.html` shows. Pinterest asks you to allow reading and creating pins and reading your account's stats (the
+stats are for the monthly report). The script saves `PINTEREST_APP_ID`, `PINTEREST_APP_SECRET` and
 `PINTEREST_REFRESH_TOKEN` as repository secrets. It never prints them.
 
 ### 4. Test
@@ -49,6 +56,10 @@ On GitHub, open the Actions tab, then **Post Pinterest pins**, then **Run workfl
 With Trial access, pins posted this way are visible only to you. They become public once
 Pinterest grants Standard access.
 
+### 5. Make sure the report emails reach you
+On the repository page, click **Watch**, then **All Activity**. GitHub then emails you each new
+report, because each report is opened as an issue.
+
 ## Day to day
 Nothing. If a run fails, GitHub emails you. Usual causes:
 
@@ -58,10 +69,26 @@ Nothing. If a run fails, GitHub emails you. Usual causes:
 | `token refresh failed` | The login expired (unused for 60 days) or was revoked. Do step 3 again. |
 | `Saving the new PINTEREST_REFRESH_TOKEN failed` | The GH_PAT token expired or lost access. Redo step 2, then step 3. |
 | `FAILED ... (4xx)` on one pin | Usually an image link. The run retries every hour until midnight. |
+| Report: `Couldn't open the report issue` | Check that Issues are turned on in the repository's Settings. The report is also printed in the run log. |
+| Report: many pins with `No stats` | Usually pins you deleted on Pinterest. If it's all of them, redo step 3 (the login may lack the stats permission). |
 
 GitHub switches off scheduled workflows in a repository with no activity for 60 days. The
 posting log is committed after every post, which counts as activity, so this won't happen
 while pins are posting.
 
+## Monthly routine (10 minutes)
+1. On the 1st you get an email: "Pinterest report: <month>". Open it.
+2. Look at the topic table. Topics at the top send people to your shop; topics at the bottom don't.
+3. If the report suggests lines for your skip list and you agree, open `pins/skip.txt` on
+   github.com, click the pencil, paste the lines at the bottom and click **Commit changes**.
+   From then on those pins are skipped. To bring a topic back, delete its line.
+4. If a topic is clearly winning, that's the one to make new pins about when you next make designs.
+
+To see a report on demand: Actions, then Monthly Pinterest report, then Run workflow
+(leave "dry run" ticked to see it in the log only).
+
+The first report (1 February) will be small: new pins take a few weeks to get going.
+
 ## Pausing
 Actions tab, then Post Pinterest pins, then the "..." menu, then **Disable workflow**.
+To skip a single topic instead, use `pins/skip.txt`.

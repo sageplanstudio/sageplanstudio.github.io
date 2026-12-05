@@ -22,7 +22,7 @@ import webbrowser
 
 REPO = "sageplanstudio/sageplanstudio.github.io"
 REDIRECT_URI = "https://sageplanstudio.github.io/oauth.html"
-SCOPES = "boards:read,pins:read,pins:write"
+SCOPES = "boards:read,pins:read,pins:write,user_accounts:read"  # last one: stats for the monthly report
 
 
 def main():
