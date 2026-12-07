@@ -39,6 +39,14 @@ CAROUSELS = {
     "i1": ("late-payments", "Invoices: getting paid on time"),
     "i2": ("invoice-checklist", "Invoices: what to include"),
     "i3": ("invoice-template", "Invoices: free invoice template"),
+    "m1": ("meals-week-of-dinners", "Budget meals: a week of cheap dinners"),
+    "m2": ("meals-grocery-bill", "Budget meals: cut your grocery bill"),
+    "m3": ("meals-pantry-staples", "Budget meals: pantry staples"),
+    "m4": ("meals-meal-prep", "Budget meals: meal prep on a budget"),
+    "m5": ("meals-protein-swaps", "Budget meals: cheap protein swaps"),
+    "m6": ("meals-meal-plan-15", "Budget meals: meal plan in 15 minutes"),
+    "m7": ("meals-freezer", "Budget meals: freezer-friendly meals"),
+    "m8": ("meals-leftovers", "Budget meals: make food go further"),
 }
 
 QUOTES = {
